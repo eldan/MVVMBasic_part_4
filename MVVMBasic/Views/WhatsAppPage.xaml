@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MVVMBasic.Views.WhatsAppPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:MVVMBasic.Models"
+    Title="WhatsAppPage">
+    <VerticalStackLayout>
+        <Label
+            HorizontalOptions="Center"
+            Text="WhatsAppAlek"
+            VerticalOptions="Center" />
+        <CollectionView ItemsSource="{Binding Messages}">
+            <CollectionView.EmptyView>
+                <Label HorizontalTextAlignment="Center" Text="אין הודעות." />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Message">
+                    <Border StrokeThickness="1">
+                        <StackLayout Padding="10" BackgroundColor="LightGray">
+                            <Label FontAttributes="Bold" Text="{Binding Sender}" />
+                            <Label Text="{Binding Text}" />
+                            <Grid>
+                                <Ellipse
+                                    Fill="Red"
+                                    HeightRequest="30"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Center"
+                                    WidthRequest="30" />
+                                <Label
+                                    FontSize="12"
+                                    HorizontalOptions="Center"
+                                    Text="{Binding UnreadMsg}"
+                                    TextColor="White"
+                                    VerticalOptions="Center" />
+                            </Grid>
+                        </StackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>
